@@ -1,0 +1,693 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #fff7ec;
+  color: #1f2933;
+}
+
+.toy-store {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #ffe5ec, #fff7ec 40%),
+    radial-gradient(circle at bottom right, #fff3c4, #fff7ec 55%);
+}
+
+.ts-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.ts-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(16px);
+  background: rgba(248, 250, 252, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.ts-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+}
+
+.ts-logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: #ff6b6b;
+}
+
+.ts-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ts-nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #ffffff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ts-nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 1.1rem;
+  background: #1f2933;
+  border-radius: 999px;
+  margin: 0 auto;
+}
+
+.ts-nav-links a {
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: #4b5563;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ts-nav-links a:hover {
+  background: rgba(255, 107, 107, 0.12);
+  color: #1f2933;
+}
+
+.ts-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ts-search {
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  min-width: 140px;
+}
+
+.ts-search:focus {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 1px;
+}
+
+.ts-btn {
+  border-radius: 999px;
+  border: none;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease,
+    color 0.1s ease;
+}
+
+.ts-btn-primary {
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(255, 107, 107, 0.35);
+}
+
+.ts-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(255, 107, 107, 0.45);
+}
+
+.ts-btn-outline {
+  border: 1px solid #4dabf7;
+  background: transparent;
+  color: #1f2933;
+}
+
+.ts-btn-outline:hover {
+  background: #4dabf7;
+  color: #ffffff;
+}
+
+.ts-btn-ghost {
+  background: transparent;
+  color: #0f172a;
+}
+
+.ts-btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.ts-full-width {
+  width: 100%;
+}
+
+.ts-cart-btn {
+  position: relative;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: none;
+  background: #ffe5ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ts-cart-count {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  background: #ff6b6b;
+  color: #ffffff;
+  font-size: 0.65rem;
+  border-radius: 999px;
+  padding: 0.05rem 0.35rem;
+}
+
+.ts-hero {
+  padding: 3rem 0 2.5rem;
+}
+
+.ts-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.ts-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #0f766e;
+  margin-bottom: 0.75rem;
+}
+
+.ts-hero-copy h1 {
+  font-size: clamp(2.25rem, 2.7vw + 1.8rem, 3rem);
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+  color: #020617;
+}
+
+.ts-hero-subtitle {
+  font-size: 0.98rem;
+  color: #4b5563;
+  max-width: 34rem;
+  margin-bottom: 1.3rem;
+}
+
+.ts-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ts-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.ts-stat-number {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ts-hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ts-hero-card {
+  border-radius: 1.1rem;
+  padding: 1.1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+}
+
+.ts-hero-card-main {
+  border-left: 4px solid #ff6b6b;
+}
+
+.ts-hero-card-secondary {
+  border-left: 4px solid #4dabf7;
+}
+
+.ts-hero-card h3,
+.ts-hero-card h4 {
+  margin-bottom: 0.3rem;
+}
+
+.ts-hero-card p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.ts-price {
+  display: inline-flex;
+  margin-top: 0.45rem;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.ts-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ts-hero-badges span {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.04);
+  color: #4b5563;
+}
+
+.ts-section {
+  padding: 2.5rem 0;
+}
+
+.ts-section-alt {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ts-section-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.ts-section-header h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.ts-section-header p {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.ts-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ts-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ts-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ts-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.1rem 1.1rem 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.ts-card h3 {
+  margin-bottom: 0.25rem;
+}
+
+.ts-card p {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.ts-collection-card {
+  background: linear-gradient(135deg, #ffe5ec, #fff3c4);
+  border-radius: 1rem;
+  padding: 1.1rem 1.1rem 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.ts-collection-card h3 {
+  margin-bottom: 0.3rem;
+}
+
+.ts-collection-card p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.7rem;
+}
+
+.ts-link-btn {
+  border-radius: 999px;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.ts-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.ts-about-grid h2 {
+  margin-bottom: 0.4rem;
+}
+
+.ts-about-grid p {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin-bottom: 0.6rem;
+}
+
+.ts-list {
+  list-style: disc;
+  padding-left: 1.2rem;
+  color: #374151;
+  font-size: 0.93rem;
+}
+
+.ts-list li + li {
+  margin-top: 0.25rem;
+}
+
+.ts-testimonials h3 {
+  margin-bottom: 0.6rem;
+}
+
+.ts-testimonials blockquote {
+  background: #ffffff;
+  border-radius: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.9rem;
+  color: #374151;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.ts-testimonials blockquote + blockquote {
+  margin-top: 0.7rem;
+}
+
+.ts-testimonials span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.ts-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.ts-contact-details p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.ts-contact-details p + p {
+  margin-top: 0.25rem;
+}
+
+.ts-contact-form {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 1.1rem 1.1rem 1rem;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ts-form-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ts-contact-form input,
+.ts-contact-form select,
+.ts-contact-form textarea {
+  width: 100%;
+  border-radius: 0.7rem;
+  border: 1px solid #d1d5db;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.ts-contact-form input:focus,
+.ts-contact-form select:focus,
+.ts-contact-form textarea:focus {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 1px;
+}
+
+.ts-footer {
+  margin-top: 1.5rem;
+  background: #1f2933;
+  color: #f9fafb;
+  padding-top: 2.2rem;
+}
+
+.ts-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  font-size: 0.9rem;
+}
+
+.ts-footer h4 {
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.ts-footer p {
+  color: #e5e7eb;
+}
+
+.ts-footer ul {
+  list-style: none;
+}
+
+.ts-footer li + li {
+  margin-top: 0.3rem;
+}
+
+.ts-footer a {
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.ts-footer a:hover {
+  color: #ffd93d;
+}
+
+.ts-footer-newsletter {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.ts-footer-newsletter input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+  background: transparent;
+  color: #e5e7eb;
+}
+
+.ts-footer-newsletter input::placeholder {
+  color: #6b7280;
+}
+
+.ts-footer-bottom {
+  border-top: 1px solid #111827;
+  margin-top: 1.8rem;
+  padding: 0.9rem 0 1.3rem;
+}
+
+.ts-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+@media (max-width: 900px) {
+  .ts-navbar-inner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ts-nav-toggle {
+    display: flex;
+  }
+
+  .ts-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem 0;
+    background: #ffffff;
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    display: none;
+  }
+
+  .ts-nav-links.ts-nav-links-open {
+    display: flex;
+  }
+
+  .ts-nav-links a {
+    width: 100%;
+    padding: 0.25rem 0;
+  }
+
+  /* Hide right-side actions on the smallest layout so the header looks clean */
+  .ts-nav-actions {
+    display: none;
+  }
+
+  .ts-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ts-hero-visual {
+    order: -1;
+  }
+
+  .ts-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ts-grid-3,
+  .ts-about-grid,
+  .ts-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ts-footer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ts-footer-bottom-inner {
+    flex-direction: column;
+    gap: 0.3rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .ts-nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .ts-search {
+    flex: 1;
+  }
+
+  .ts-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ts-footer-newsletter {
+    flex-direction: column;
+  }
+
+  /* Cart & Checkout specific mobile tweaks */
+  #cart .ts-grid,
+  #checkout .ts-grid {
+    /* Override inline gridTemplateColumns from components on small screens */
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Make cart item cards stack image and content vertically on very small screens */
+  #cart .ts-card {
+    align-items: flex-start;
+  }
+
+  #cart main .ts-card {
+    /* Only affect main cart item cards, not footer cards in other pages */
+    flex-direction: column;
+  }
+}
+
+/* Checkout-specific flat minimal form style */
+
+#checkout .ts-card {
+  /* Soften the card on checkout to look more flat */
+  box-shadow: none;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+
+#checkout form input,
+#checkout form textarea,
+#checkout form select {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #d1d5db;
+  padding: 0.55rem 0;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: transparent;
+}
+
+#checkout form input:focus,
+#checkout form textarea:focus,
+#checkout form select:focus {
+  outline: none;
+  border-bottom-color: #0ea5e9;
+}
+
+#checkout .ts-form-row {
+  gap: 1rem;
+}
+
+#checkout h3 {
+  margin-bottom: 0.4rem;
+}
+
+#checkout .ts-card p {
+  margin-bottom: 0.3rem;
+}
+
+
