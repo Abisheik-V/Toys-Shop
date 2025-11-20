@@ -68,8 +68,8 @@ const Index = () => {
                 to spark creativity and smiles.
               </p>
               <div className="ts-hero-actions">
-                <button className="ts-btn ts-btn-primary">Shop Now</button>
-                <button className="ts-btn ts-btn-ghost">Browse Collections</button>
+                <button Link to="/collections" className="ts-btn ts-btn-primary">Shop Now</button>
+                <button Link to="/collections" className="ts-btn ts-btn-ghost">Browse Collections</button>
               </div>
               <div className="ts-hero-stats">
                 <div>
